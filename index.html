@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prayer Times Companion — Prayer Times, Qibla, Tasbih & Duas</title>
+<meta name="description" content="Accurate prayer times, Qibla compass, tasbih counter, duas library and Hijri calendar — calculated on your device, works offline. No account, no tracking.">
+<meta name="theme-color" content="#07271c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M30.5 6.5A17 17 0 1 0 41.5 28 13.5 13.5 0 0 1 30.5 6.5Z" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M35.5 8.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2L31 13l3.2-1.3z" fill="currentColor"/>
+      </svg>
+      <div>
+        <h1>Prayer Times</h1>
+        <p data-i18n="brandSub">Companion</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= HOME / TIMES ================= -->
+    <section id="view-times" class="view active">
+      <div class="hero card">
+        <div class="hero-dates">
+          <div>
+            <div id="gregorianDate" class="hero-date">—</div>
+            <div id="hijriDate" class="hero-hijri">—</div>
+          </div>
+          <div class="hero-loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span id="locationName">Dubai</span>
+          </div>
+        </div>
+        <div class="next-wrap">
+          <div class="next-label" data-i18n="nextPrayer">Next prayer</div>
+          <div class="next-name" id="nextName">—</div>
+          <div class="next-time" id="nextTime">—</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+          <div class="next-sub" id="nextSub">—</div>
+        </div>
+        <div class="method-chip" id="methodChip">—</div>
+        <p class="reminder" id="dailyReminder"></p>
+      </div>
+
+      <ul class="prayer-list" id="prayerList"></ul>
+
+      <div class="card settings-card">
+        <h2 data-i18n="locationCalc">Location &amp; calculation</h2>
+        <button id="geoBtn" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          <span data-i18n="useMyLocation">Use my location</span>
+        </button>
+        <p class="geo-status" id="geoStatus"></p>
+        <label class="field">
+          <span data-i18n="searchCity">Search city…</span>
+          <input type="search" id="citySearch" autocomplete="off">
+        </label>
+        <label class="field">
+          <span data-i18n="city">City</span>
+          <select id="citySelect"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="method">Calculation method</span>
+          <select id="methodSelect"></select>
+        </label>
+        <div class="field">
+          <span data-i18n="asr">Asr calculation</span>
+          <div class="segmented" id="asrSegmented">
+            <button data-asr="1" type="button" data-i18n="asrShafii">Shafi‘i · Maliki · Hanbali</button>
+            <button data-asr="2" type="button" data-i18n="asrHanafi">Hanafi</button>
+          </div>
+        </div>
+        <p class="tz-note" id="tzNote"></p>
+      </div>
+    </section>
+
+    <!-- ================= QIBLA ================= -->
+    <section id="view-qibla" class="view">
+      <div class="card qibla-card">
+        <h2 data-i18n="qiblaTitle">Qibla Direction</h2>
+        <p class="qibla-loc" id="qiblaLoc">—</p>
+        <div class="compass-wrap">
+          <div class="compass" id="compass">
+            <div class="compass-face">
+              <span class="dir dir-n">N</span><span class="dir dir-e">E</span>
+              <span class="dir dir-s">S</span><span class="dir dir-w">W</span>
+              <div class="kaaba-marker" id="kaabaMarker">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="1.5" fill="#111"/><rect x="5" y="9.5" width="14" height="2.4" fill="#c9a227"/></svg>
+              </div>
+              <div class="compass-center"></div>
+            </div>
+          </div>
+          <div class="phone-marker"></div>
+        </div>
+        <div class="bearing" id="bearingText">—°</div>
+        <p class="bearing-sub" data-i18n="bearingSub">degrees clockwise from North</p>
+        <button id="compassBtn" class="btn btn-gold hidden" data-i18n="enableCompass">Enable live compass</button>
+        <p class="compass-note" id="compassNote"></p>
+        <div class="calibrate">
+          <h3 data-i18n="calibrateTitle">Compass calibration</h3>
+          <svg class="fig8" viewBox="0 0 120 50" aria-hidden="true"><path d="M10 25c0-12 20-12 30 0s30 12 30 0 20-12 30 0c0 12-20 12-30 0S40 13 30 25 10 37 10 25z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>
+          <p data-i18n="calibrateText">For accuracy, wave your phone in a figure-8 motion a few times, and keep it away from metal objects and phone cases with magnets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TASBIH ================= -->
+    <section id="view-tasbih" class="view">
+      <div class="card tasbih-card">
+        <h2 data-i18n="tasbihTitle">Tasbih Counter</h2>
+        <div class="dhikr-row" id="dhikrRow"></div>
+        <button class="tasbih-btn" id="tasbihBtn" aria-label="Count">
+          <span class="tasbih-count" id="tasbihCount">0</span>
+          <span class="tasbih-target" id="tasbihTarget">of 33</span>
+        </button>
+        <div class="progress"><div class="progress-bar" id="tasbihProgress"></div></div>
+        <div class="tasbih-stats">
+          <div><strong id="tasbihRounds">0</strong><span data-i18n="rounds">rounds</span></div>
+          <div><strong id="tasbihToday">0</strong><span data-i18n="today">today</span></div>
+          <div><strong id="tasbihTotal">0</strong><span data-i18n="allTime">all time</span></div>
+        </div>
+        <div class="target-row" id="targetRow">
+          <span data-i18n="target">Target</span>:
+          <button data-target="33" type="button">33</button>
+          <button data-target="99" type="button">99</button>
+          <button data-target="100" type="button">100</button>
+          <button data-target="custom" type="button" data-i18n="custom">Custom</button>
+        </div>
+        <div class="tasbih-actions">
+          <button id="tasbihUndo" class="btn btn-ghost" data-i18n="undo">Undo</button>
+          <button id="tasbihReset" class="btn btn-ghost" data-i18n="reset">Reset counter</button>
+        </div>
+        <label class="switch-row">
+          <span data-i18n="vibration">Vibration on target</span>
+          <input type="checkbox" id="vibrateToggle">
+        </label>
+      </div>
+    </section>
+
+    <!-- ================= DUAS ================= -->
+    <section id="view-duas" class="view">
+      <div class="card duas-card">
+        <h2 data-i18n="duasTitle">Duas Library</h2>
+        <input type="search" id="duaSearch" class="search-input" autocomplete="off">
+        <div class="chip-row" id="duaCats"></div>
+        <div id="duaList" class="dua-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= CALENDAR ================= -->
+    <section id="view-calendar" class="view">
+      <div class="card calendar-card">
+        <h2 data-i18n="calendarTitle">Hijri Calendar</h2>
+        <div class="cal-today">
+          <div>
+            <div class="cal-hijri" id="calHijri">—</div>
+            <div class="cal-greg" id="calGreg">—</div>
+          </div>
+          <div class="cal-loc" id="calLoc">—</div>
+        </div>
+        <h3 class="sub-head" data-i18n="importantDates">Important Islamic dates</h3>
+        <ul class="event-list" id="eventList"></ul>
+        <p class="tz-note" data-i18n="moonNote">Gregorian dates are calculated and approximate — the confirmed date depends on moon sighting in your country.</p>
+      </div>
+
+      <div class="card month-card">
+        <div class="month-head">
+          <button id="monthPrev" class="icon-btn" aria-label="Previous month">‹</button>
+          <h2 id="monthTitle">—</h2>
+          <button id="monthNext" class="icon-btn" aria-label="Next month">›</button>
+        </div>
+        <p class="month-sub" id="monthSub"></p>
+        <div class="table-wrap">
+          <table class="month-table">
+            <thead><tr id="monthHeadRow"></tr></thead>
+            <tbody id="monthBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SETTINGS SHEET ================= -->
+  <div id="settingsSheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-card">
+      <div class="sheet-head"><h2 data-i18n="settings">Settings</h2><button id="settingsClose" class="icon-btn" aria-label="Close">✕</button></div>
+
+      <label class="field"><span data-i18n="language">Language</span><select id="langSelect"></select></label>
+
+      <div class="field"><span data-i18n="theme">Theme</span>
+        <div class="segmented" id="themeSegmented">
+          <button data-theme-val="dark" type="button" data-i18n="themeDark">Dark</button>
+          <button data-theme-val="light" type="button" data-i18n="themeLight">Light</button>
+        </div>
+      </div>
+
+      <label class="field"><span data-i18n="method">Calculation method</span><select id="methodSelect2"></select></label>
+      <div class="field"><span data-i18n="asr">Asr calculation</span>
+        <div class="segmented" id="asrSegmented2">
+          <button data-asr="1" type="button" data-i18n="asrShafii">Shafi‘i · Maliki · Hanbali</button>
+          <button data-asr="2" type="button" data-i18n="asrHanafi">Hanafi</button>
+        </div>
+      </div>
+      <label class="field"><span data-i18n="city">City</span><select id="citySelect2"></select></label>
+
+      <div class="field"><span data-i18n="adjustments">Manual adjustments (minutes)</span>
+        <div class="adj-grid" id="adjGrid"></div>
+        <p class="tz-note" data-i18n="adjNote">Add or subtract minutes for each prayer to match your local mosque timetable.</p>
+      </div>
+
+      <div class="field"><span data-i18n="hijriAdj">Hijri date adjustment (days)</span>
+        <div class="stepper">
+          <button id="hijriMinus" class="icon-btn" type="button">−</button>
+          <strong id="hijriAdjVal">0</strong>
+          <button id="hijriPlus" class="icon-btn" type="button">+</button>
+        </div>
+      </div>
+
+      <div class="field"><span data-i18n="notifications">Prayer notifications</span>
+        <div id="notifList" class="notif-list"></div>
+        <label class="switch-row">
+          <span data-i18n="adhanStyle">Adhan-style alert (longer notification)</span>
+          <input type="checkbox" id="adhanToggle">
+        </label>
+        <p class="tz-note" id="notifStatus"></p>
+        <p class="tz-note" data-i18n="notifTrouble">Missing alerts? On many phones, battery savers stop background timers in the browser. Installing the app (PWA) helps, and the Android version of this app delivers alerts reliably in the background.</p>
+      </div>
+
+      <div class="about">
+        <h3 data-i18n="privacyTitle">Privacy</h3>
+        <p data-i18n="privacyText">No account, no sign-up, no tracking and no analytics. Your location is optional and is only used on this device to calculate prayer times — it is never sent anywhere. Settings, tasbih counts and bookmarks are stored only in this browser on your device.</p>
+        <p><strong>Prayer Times Companion</strong> · Zabi Ullah Apps</p>
+        <p data-i18n="aboutText">All times are calculated on your device from the sun’s position — no internet needed after first load. Times may differ by a minute or two from your local mosque calendar, which may use different conventions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM NAV (5 tabs) ================= -->
+  <nav class="bottom-nav">
+    <button data-view="times" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button data-view="qibla">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+      <span data-i18n="navQibla">Qibla</span>
+    </button>
+    <button data-view="tasbih">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5c0 3-1.5 4-1.5 6M12 14.5c0 3 1.5 4 1.5 6"/></svg>
+      <span data-i18n="navTasbih">Tasbih</span>
+    </button>
+    <button data-view="duas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3.5h11A2.5 2.5 0 0 1 20.5 6v13A2.5 2.5 0 0 1 18 21.5H7z"/><path d="M7 3.5A2.5 2.5 0 0 0 4.5 6v13A2.5 2.5 0 0 0 7 21.5"/><path d="M12 7.5c.8-1.6 3-1.6 3.8 0 .7 1.4-.3 3-1.9 4.4-1.6-1.4-2.6-3-1.9-4.4z"/></svg>
+      <span data-i18n="navDuas">Duas</span>
+    </button>
+    <button data-view="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span data-i18n="navCalendar">Calendar</span>
+    </button>
+  </nav>
+</div>
+
+<script src="js/praytimes.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/duas.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
